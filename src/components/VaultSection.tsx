@@ -28,7 +28,7 @@ export function VaultSection({
         <div>
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div className="max-w-[680px]">
-              <p className="caption-1 text-[#9B9B9B] mb-3">Encrypted credential vault</p>
+              <p className="caption-1 text-[#E6D5C8] mb-3">Encrypted credential vault</p>
               <h2 className="heading-3 text-[#FFFFFF]">
                 AES 256 token storage and inline OAuth control
               </h2>
@@ -37,7 +37,7 @@ export function VaultSection({
                 permissions, automated background refresh, and instant revocation.
               </p>
             </div>
-            <p className="font-mono caption-4 text-[#A1A1AA] tabular-nums">
+            <p className="font-mono caption-4 text-[#5CC4D6] tabular-nums">
               {connectedCount}/{vault.length} providers connected
             </p>
           </div>
@@ -102,7 +102,7 @@ export function VaultSection({
                           type="button"
                           onClick={() => onToggleConnection(item.id)}
                           className={`button-xsm hover:underline cursor-pointer ${
-                            item.connected ? 'text-[#EF4444]' : 'text-[#3B82F6]'
+                            item.connected ? 'text-[#EF4444]' : 'text-[#5CC4D6]'
                           }`}
                         >
                           {item.connected ? 'Revoke' : 'Connect'}
@@ -172,7 +172,7 @@ export function VaultSection({
                           <button
                             type="button"
                             onClick={() => onLoadSavedWorkflow(wf.blueprintId)}
-                            className="button-xsm inline-flex items-center gap-1 text-[#3B82F6] hover:underline cursor-pointer"
+                            className="button-xsm inline-flex items-center gap-1 text-[#5CC4D6] hover:underline cursor-pointer"
                           >
                             <Play weight="fill" className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Open in studio</span>

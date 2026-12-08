@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowCounterClockwise,
+  ArrowUp,
   CheckCircle,
   Key,
-  PaperPlaneTilt,
   PauseCircle,
   Play,
   ShieldCheck,
@@ -55,13 +55,8 @@ export function HeroChatAgent({
   onAuthorizeProvider,
   onRecordRun,
 }: HeroChatAgentProps) {
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: 'msg-welcome',
-      role: 'assistant',
-      text: `Loaded ${blueprint.title}. Ask me to refine any step, add integrations, or edit the live preview on the right.`,
-    },
-  ]);
+  const [hasStarted, setHasStarted] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [chatInput, setChatInput] = useState('');
   const [isThinking, setIsThinking] = useState(false);
   const [chatError, setChatError] = useState<string | null>(null);
@@ -104,14 +99,14 @@ export function HeroChatAgent({
   const handleStarterClick = (presetId: string) => {
     const preset = PRESET_BLUEPRINTS.find((p) => p.id === presetId);
     if (!preset) return;
+    setHasStarted(true);
     onSelectBlueprint(preset);
-    setMessages((prev) => [
-      ...prev,
+    setMessages([
       { id: `u-${Date.now()}`, role: 'user', text: preset.prompt },
       {
         id: `a-${Date.now() + 1}`,
         role: 'assistant',
-        text: `Designed ${preset.title} across ${preset.steps.length} wired steps. Inspect the realtime preview on the right or ask for edits below.`,
+        text: `Designed ${preset.title} across ${preset.steps.length} wired steps. Inspect the realtime preview on the right or ask for changes below.`,
       },
     ]);
     setChatError(null);
@@ -119,20 +114,14 @@ export function HeroChatAgent({
   };
 
   const handleNewChat = () => {
-    setMessages([
-      {
-        id: `a-${Date.now()}`,
-        role: 'assistant',
-        text: 'Started a fresh One Space session. Describe any software app, outbound sales flow, or localized video workflow to design and preview it in real time.',
-      },
-    ]);
+    setHasStarted(false);
+    setMessages([]);
+    setChatInput('');
     setChatError(null);
     setExecutionNote(null);
   };
 
-  const handleSendMessage = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = chatInput.trim();
+  const submitPrompt = async (trimmed: string) => {
     if (!trimmed || isThinking) return;
 
     const userMsg: ChatMessage = {
@@ -142,6 +131,7 @@ export function HeroChatAgent({
     };
 
     const nextHistory = [...messages, userMsg];
+    setHasStarted(true);
     setMessages(nextHistory);
     setChatInput('');
     setChatError(null);
@@ -154,7 +144,7 @@ export function HeroChatAgent({
         body: JSON.stringify({
           message: trimmed,
           history: nextHistory.map((m) => ({ role: m.role, text: m.text })),
-          currentBlueprint: blueprint,
+          currentBlueprint: hasStarted ? blueprint : null,
         }),
       });
       const data = await res.json();
@@ -179,10 +169,22 @@ export function HeroChatAgent({
       ]);
     } catch (err: unknown) {
       const errText =
-        err instanceof Error ? err.message : 'Unable to reach One Space AI agent.';
+        err instanceof Error ? err.message : 'Unable to reach One_Space AI agent.';
       setChatError(errText);
     } finally {
       setIsThinking(false);
+    }
+  };
+
+  const handleSendMessage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitPrompt(chatInput.trim());
+  };
+
+  const handleComposerKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      void submitPrompt(chatInput.trim());
     }
   };
 
@@ -306,14 +308,63 @@ export function HeroChatAgent({
   const authSteps = blueprint.steps.filter((s) => s.requiresAuth);
   const hitlPendingStep = blueprint.steps.find((s) => stepStatuses[s.id] === 'awaiting_hitl');
 
+  // Initial minimal AI chat box (Claude / ChatGPT style) before conversation starts
+  if (!hasStarted) {
+    return (
+      <div className="max-w-[680px] mx-auto w-full space-y-4">
+        <form
+          onSubmit={handleSendMessage}
+          className="p-3 rounded-2xl bg-[#181818]/90 backdrop-blur-md border border-[#146C7E]/50 space-y-3 transition-colors duration-300 focus-within:border-[#5CC4D6]"
+        >
+          <textarea
+            id="hero-chat-input"
+            rows={3}
+            value={chatInput}
+            onChange={(e) => setChatInput(e.target.value)}
+            onKeyDown={handleComposerKeyDown}
+            placeholder="Describe a workflow to design, authorize, and run..."
+            aria-label="Describe a workflow to design, authorize, and run"
+            className="w-full px-2 py-1 bg-transparent text-[#FFFFFF] body-3 placeholder:text-[#71717A] resize-none focus:outline-none"
+          />
+          <div className="flex items-center justify-between gap-3">
+            <span className="caption-5 text-[#A1A1AA] px-2">
+              Press Enter to start
+            </span>
+            <button
+              type="submit"
+              disabled={isThinking || !chatInput.trim()}
+              aria-label="Send message"
+              className="w-9 h-9 rounded-lg bg-[#5CC4D6] text-[#000000] hover:bg-[#7AD4E4] disabled:bg-[#272727] disabled:text-[#71717A] active:scale-[0.98] flex items-center justify-center transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer"
+            >
+              <ArrowUp weight="bold" className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </form>
+
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {STARTER_PROMPTS.map((item) => (
+            <button
+              key={item.presetId}
+              type="button"
+              onClick={() => handleStarterClick(item.presetId)}
+              className="caption-4 px-3 py-2 rounded-xl bg-[#181818]/85 border border-[#146C7E]/40 text-[#DCEBF2] hover:text-[#FFFFFF] hover:border-[#5CC4D6] hover:bg-[#0E4D5E]/40 active:scale-[0.98] transition-[transform,color,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer"
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Expanded active conversation + realtime preview split
   return (
-    <div className="rounded-xl bg-[#181818] border border-[#272727] overflow-hidden">
-      {/* Top Bar of Hero Agent + Realtime Preview */}
-      <div className="p-3 bg-[#1F1F1F] border border-[#272727] m-2 rounded-lg flex flex-wrap items-center justify-between gap-3">
+    <div className="p-2 rounded-2xl bg-[#181818]/92 backdrop-blur-md border border-[#146C7E]/50 space-y-2">
+      <div className="p-3 bg-[#1F1F1F] border border-[#272727] rounded-xl flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <span className="title-4 text-[#FFFFFF] whitespace-nowrap">One Space Agent</span>
+          <span className="title-4 text-[#5CC4D6] whitespace-nowrap">One_Space</span>
           <span className="text-[#71717A]" aria-hidden="true">·</span>
-          <span className="caption-2 text-[#A1A1AA] truncate max-w-[240px]">
+          <span className="caption-2 text-[#DCEBF2] truncate max-w-[240px]">
             {blueprint.title}
           </span>
         </div>
@@ -331,7 +382,7 @@ export function HeroChatAgent({
             type="button"
             disabled={isExecuting}
             onClick={handleRunWorkflow}
-            className="button-xsm inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E4E4E7] disabled:bg-[#272727] disabled:text-[#71717A] active:scale-[0.98] transition-[transform,background-color] duration-300 whitespace-nowrap shrink-0 cursor-pointer"
+            className="button-xsm inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#5CC4D6] text-[#000000] hover:bg-[#7AD4E4] disabled:bg-[#272727] disabled:text-[#71717A] active:scale-[0.98] transition-[transform,background-color] duration-300 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Play weight="fill" className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{isExecuting ? 'Executing' : 'Execute workflow'}</span>
@@ -339,30 +390,10 @@ export function HeroChatAgent({
         </div>
       </div>
 
-      {/* 2-Column Conversational Chat & Realtime Preview Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 p-2 pt-0">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-2">
         {/* Left: Conversational Agent Stream */}
-        <div className="lg:col-span-5 flex flex-col justify-between rounded-lg bg-[#1F1F1F] border border-[#272727] p-3 min-h-[460px] max-h-[580px]">
+        <div className="lg:col-span-5 flex flex-col justify-between rounded-xl bg-[#1F1F1F] border border-[#272727] p-3 min-h-[440px] max-h-[560px]">
           <div className="space-y-3 flex-1 overflow-y-auto pr-1" ref={chatScrollRef}>
-            {/* Starter Prompt Buttons */}
-            <div className="flex flex-wrap gap-2">
-              {STARTER_PROMPTS.map((item) => (
-                <button
-                  key={item.presetId}
-                  type="button"
-                  onClick={() => handleStarterClick(item.presetId)}
-                  className={`caption-5 px-2.5 py-1.5 rounded-lg border transition-colors duration-200 cursor-pointer text-left ${
-                    blueprint.id === item.presetId
-                      ? 'bg-[#272727] border-[#313131] text-[#FFFFFF]'
-                      : 'bg-[#181818] border-[#272727] text-[#A1A1AA] hover:text-[#FFFFFF]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Conversation Turns */}
             <div className="space-y-3">
               {messages.map((msg) => (
                 <div
@@ -372,7 +403,7 @@ export function HeroChatAgent({
                   <div
                     className={`max-w-[92%] p-3 rounded-lg body-6 ${
                       msg.role === 'user'
-                        ? 'bg-[#FFFFFF] text-[#000000]'
+                        ? 'bg-[#0E4D5E] text-[#FFFFFF] border border-[#2E8DA3]/60'
                         : 'bg-[#181818] border border-[#272727] text-[#E4E4E7]'
                     }`}
                   >
@@ -389,7 +420,6 @@ export function HeroChatAgent({
               )}
             </div>
 
-            {/* Inline Tool Authorization & HITL Controls inside Chat */}
             {authSteps.length > 0 && (
               <div className="p-3 rounded-lg bg-[#181818] border border-[#272727] space-y-2">
                 <p className="caption-4 text-[#9B9B9B]">Inline tool permissions</p>
@@ -470,30 +500,29 @@ export function HeroChatAgent({
             )}
           </div>
 
-          {/* Chat Composer */}
           <form onSubmit={handleSendMessage} className="mt-3 pt-2 flex items-center gap-2">
             <input
               id="hero-chat-input"
               type="text"
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
-              placeholder="Ask One Space to build or modify a workflow..."
-              aria-label="Ask One Space to build or modify a workflow"
-              className="flex-1 px-3 py-2 body-6 bg-[#181818] border border-[#272727] rounded-lg text-[#FFFFFF] placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+              placeholder="Ask One_Space to modify or add steps..."
+              aria-label="Ask One_Space to modify or add steps"
+              className="flex-1 px-3 py-2 body-6 bg-[#181818] border border-[#272727] rounded-lg text-[#FFFFFF] placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#5CC4D6]"
             />
             <button
               type="submit"
               disabled={isThinking || !chatInput.trim()}
               aria-label="Send message"
-              className="w-9 h-9 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E4E4E7] disabled:bg-[#272727] disabled:text-[#71717A] active:scale-[0.98] flex items-center justify-center transition-[transform,background-color] duration-300 shrink-0 cursor-pointer"
+              className="w-9 h-9 rounded-lg bg-[#5CC4D6] text-[#000000] hover:bg-[#7AD4E4] disabled:bg-[#272727] disabled:text-[#71717A] active:scale-[0.98] flex items-center justify-center transition-[transform,background-color] duration-300 shrink-0 cursor-pointer"
             >
-              <PaperPlaneTilt weight="fill" className="w-4 h-4" aria-hidden="true" />
+              <ArrowUp weight="bold" className="w-4 h-4" aria-hidden="true" />
             </button>
           </form>
         </div>
 
         {/* Right: Realtime Preview Canvas */}
-        <div className="lg:col-span-7 rounded-lg bg-[#1F1F1F] border border-[#272727] p-4 flex flex-col gap-4 max-h-[580px] overflow-y-auto">
+        <div className="lg:col-span-7 rounded-xl bg-[#1F1F1F] border border-[#272727] p-4 flex flex-col gap-4 max-h-[560px] overflow-y-auto">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex items-center gap-1 p-1 bg-[#181818] border border-[#272727] rounded-lg">
               <button
@@ -501,7 +530,7 @@ export function HeroChatAgent({
                 onClick={() => setPreviewTab('preview')}
                 className={`button-xsm px-2.5 py-1 rounded transition-colors cursor-pointer ${
                   previewTab === 'preview'
-                    ? 'bg-[#FFFFFF] text-[#000000]'
+                    ? 'bg-[#5CC4D6] text-[#000000]'
                     : 'text-[#A1A1AA] hover:text-[#FFFFFF]'
                 }`}
               >
@@ -512,7 +541,7 @@ export function HeroChatAgent({
                 onClick={() => setPreviewTab('graph')}
                 className={`button-xsm px-2.5 py-1 rounded transition-colors cursor-pointer ${
                   previewTab === 'graph'
-                    ? 'bg-[#FFFFFF] text-[#000000]'
+                    ? 'bg-[#5CC4D6] text-[#000000]'
                     : 'text-[#A1A1AA] hover:text-[#FFFFFF]'
                 }`}
               >
@@ -523,7 +552,7 @@ export function HeroChatAgent({
                 onClick={() => setPreviewTab('logs')}
                 className={`button-xsm px-2.5 py-1 rounded transition-colors cursor-pointer ${
                   previewTab === 'logs'
-                    ? 'bg-[#FFFFFF] text-[#000000]'
+                    ? 'bg-[#5CC4D6] text-[#000000]'
                     : 'text-[#A1A1AA] hover:text-[#FFFFFF]'
                 }`}
               >
@@ -531,7 +560,7 @@ export function HeroChatAgent({
               </button>
             </div>
 
-            <span className="font-mono caption-5 text-[#A1A1AA] tabular-nums">
+            <span className="font-mono caption-5 text-[#E6D5C8] tabular-nums">
               {completedCount}/{blueprint.steps.length} steps run
             </span>
           </div>
@@ -574,10 +603,10 @@ export function HeroChatAgent({
                     <div
                       key={step.id}
                       className={`p-3 rounded-lg border bg-[#181818] ${
-                        selectedStepId === step.id ? 'border-[#FFFFFF]' : 'border-[#272727]'
+                        selectedStepId === step.id ? 'border-[#5CC4D6]' : 'border-[#272727]'
                       }`}
                     >
-                      <p className="font-mono caption-5 text-[#FFFFFF] mb-1.5">
+                      <p className="font-mono caption-5 text-[#DCEBF2] mb-1.5">
                         0{step.order} · {step.toolName} → {step.outputFormat}
                       </p>
                       <pre className="font-mono caption-5 text-[#A1A1AA] overflow-x-auto">

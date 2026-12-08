@@ -98,9 +98,9 @@ export function DeliverablePreviewPane({
                     key={track.langCode}
                     type="button"
                     onClick={() => setSelectedLang(track.langCode)}
-                    className={`button-xsm px-3 py-1.5 rounded-lg transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer ${
+                    className={`button-xsm px-3 py-1.5 rounded-lg transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer ${
                       active
-                        ? 'bg-[#FFFFFF] text-[#000000]'
+                        ? 'bg-[#5CC4D6] text-[#000000]'
                         : 'text-[#A1A1AA] hover:text-[#FFFFFF]'
                     }`}
                   >
@@ -111,7 +111,7 @@ export function DeliverablePreviewPane({
             </div>
             {activeTrack && (
               <span className="caption-4 text-[#A1A1AA] inline-flex items-center gap-2">
-                <SpeakerHigh weight="regular" className="w-4 h-4 text-[#3B82F6]" aria-hidden="true" />
+                <SpeakerHigh weight="regular" className="w-4 h-4 text-[#5CC4D6]" aria-hidden="true" />
                 <span>{activeTrack.voiceModel}</span>
               </span>
             )}
@@ -156,7 +156,7 @@ export function DeliverablePreviewPane({
                 type="button"
                 onClick={() => setIsPlaying((p) => !p)}
                 aria-label={isPlaying ? 'Pause reel preview' : 'Play reel preview'}
-                className="w-9 h-9 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E4E4E7] active:scale-[0.98] flex items-center justify-center transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
+                className="w-9 h-9 rounded-lg bg-[#5CC4D6] text-[#000000] hover:bg-[#7AD4E4] active:scale-[0.98] flex items-center justify-center transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer"
               >
                 {isPlaying ? (
                   <Pause weight="fill" className="w-4 h-4" aria-hidden="true" />
@@ -172,7 +172,7 @@ export function DeliverablePreviewPane({
                   value={elapsed}
                   aria-label="Video playback scrubber"
                   onChange={(e) => setElapsed(Number(e.target.value))}
-                  className="w-full accent-[#FFFFFF] cursor-pointer"
+                  className="w-full accent-[#5CC4D6] cursor-pointer"
                 />
               </div>
               <span className="font-mono caption-4 text-[#FFFFFF] tabular-nums shrink-0">
@@ -191,7 +191,7 @@ export function DeliverablePreviewPane({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="button-xsm inline-flex items-center gap-1.5 text-[#FFFFFF] hover:text-[#A1A1AA] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded px-2 py-1 cursor-pointer"
+                className="button-xsm inline-flex items-center gap-1.5 text-[#FFFFFF] hover:text-[#5CC4D6] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] rounded px-2 py-1 cursor-pointer"
               >
                 {copiedScript ? (
                   <>
@@ -253,7 +253,7 @@ export function DeliverablePreviewPane({
             type="button"
             disabled={approvedCount === 0}
             onClick={dispatchApproved}
-            className="button-xsm inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E4E4E7] disabled:bg-[#272727] disabled:text-[#71717A] active:scale-[0.98] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer disabled:cursor-not-allowed"
+            className="button-xsm inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#5CC4D6] text-[#000000] hover:bg-[#7AD4E4] disabled:bg-[#272727] disabled:text-[#71717A] active:scale-[0.98] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer disabled:cursor-not-allowed"
           >
             <PaperPlaneRight weight="fill" className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Dispatch approved ({approvedCount})</span>
@@ -300,8 +300,8 @@ export function DeliverablePreviewPane({
                           lead.status === 'Sent'
                             ? 'text-[#22C55E]'
                             : lead.status === 'Approved'
-                              ? 'text-[#3B82F6]'
-                              : 'text-[#F59E0B]'
+                              ? 'text-[#5CC4D6]'
+                              : 'text-[#E6D5C8]'
                         }`}
                       >
                         {lead.status}
@@ -321,7 +321,7 @@ export function DeliverablePreviewPane({
                 To: <span className="font-mono text-[#FFFFFF]">{selectedLead.email}</span>
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#E4E4E7]">
-                <EnvelopeSimple weight="regular" className="w-4 h-4 text-[#3B82F6]" aria-hidden="true" />
+                <EnvelopeSimple weight="regular" className="w-4 h-4 text-[#5CC4D6]" aria-hidden="true" />
                 <span>Three day follow up active</span>
               </span>
             </div>
@@ -394,7 +394,7 @@ export function DeliverablePreviewPane({
           <button
             type="button"
             onClick={() => setShowSql((s) => !s)}
-            className="button-xsm inline-flex items-center gap-1.5 text-[#3B82F6] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+            className="button-xsm inline-flex items-center gap-1.5 text-[#5CC4D6] hover:underline cursor-pointer whitespace-nowrap shrink-0"
           >
             <Database weight="regular" className="w-4 h-4" aria-hidden="true" />
             <span>{showSql ? 'Hide SQL' : 'View SQL'}</span>
@@ -429,7 +429,7 @@ export function DeliverablePreviewPane({
             onClick={() => setStageFilter(st)}
             className={`button-xsm px-2.5 py-1.5 rounded-lg transition-colors duration-300 whitespace-nowrap shrink-0 cursor-pointer ${
               stageFilter === st
-                ? 'bg-[#FFFFFF] text-[#000000]'
+                ? 'bg-[#5CC4D6] text-[#000000]'
                 : 'text-[#A1A1AA] hover:text-[#FFFFFF]'
             }`}
           >
@@ -471,8 +471,8 @@ export function DeliverablePreviewPane({
                         row.stage === 'Closed Won'
                           ? 'text-[#22C55E]'
                           : row.stage === 'Security Review'
-                            ? 'text-[#F59E0B]'
-                            : 'text-[#3B82F6]'
+                            ? 'text-[#E6D5C8]'
+                            : 'text-[#5CC4D6]'
                       }`}
                     >
                       {row.stage}
@@ -497,7 +497,7 @@ export function DeliverablePreviewPane({
             onChange={(e) => setNewAccount(e.target.value)}
             placeholder="Account name"
             aria-label="New account name"
-            className="flex-1 min-w-[120px] px-3 py-2 caption-2 bg-[#181818] border border-[#272727] rounded-lg text-[#FFFFFF] placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+            className="flex-1 min-w-[120px] px-3 py-2 caption-2 bg-[#181818] border border-[#272727] rounded-lg text-[#FFFFFF] placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#5CC4D6]"
           />
           <input
             type="text"
@@ -505,7 +505,7 @@ export function DeliverablePreviewPane({
             onChange={(e) => setNewContact(e.target.value)}
             placeholder="Primary contact"
             aria-label="New primary contact"
-            className="flex-1 min-w-[120px] px-3 py-2 caption-2 bg-[#181818] border border-[#272727] rounded-lg text-[#FFFFFF] placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+            className="flex-1 min-w-[120px] px-3 py-2 caption-2 bg-[#181818] border border-[#272727] rounded-lg text-[#FFFFFF] placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#5CC4D6]"
           />
           <input
             type="number"
@@ -513,11 +513,11 @@ export function DeliverablePreviewPane({
             onChange={(e) => setNewArr(e.target.value)}
             placeholder="ARR"
             aria-label="Annual recurring revenue"
-            className="w-24 px-3 py-2 caption-2 font-mono tabular-nums bg-[#181818] border border-[#272727] rounded-lg text-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+            className="w-24 px-3 py-2 caption-2 font-mono tabular-nums bg-[#181818] border border-[#272727] rounded-lg text-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#5CC4D6]"
           />
           <button
             type="submit"
-            className="button-xsm inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E4E4E7] active:scale-[0.98] transition-[transform,background-color] duration-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
+            className="button-xsm inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#5CC4D6] text-[#000000] hover:bg-[#7AD4E4] active:scale-[0.98] transition-[transform,background-color] duration-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer"
           >
             <Plus weight="bold" className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Insert row</span>

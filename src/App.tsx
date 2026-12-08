@@ -218,19 +218,19 @@ export default function App() {
 
         {legalView !== 'home' ? (
           <main id="main-content" className="flex-1 pt-32 pb-24 px-4 sm:px-6">
-            <div className="max-w-3xl mx-auto p-8 rounded-2xl border border-[#272727] bg-[#181818]/90 backdrop-blur-sm space-y-6">
+            <div className="max-w-3xl mx-auto p-8 rounded-2xl border border-[#146C7E]/50 bg-[#181818]/90 backdrop-blur-sm space-y-6">
               <button
                 type="button"
                 onClick={() => handleNavigateLegal('home')}
-                className="button-sm inline-flex items-center gap-2 text-[#A1A1AA] hover:text-[#FFFFFF] cursor-pointer"
+                className="button-sm inline-flex items-center gap-2 text-[#5CC4D6] hover:text-[#7AD4E4] cursor-pointer"
               >
                 <ArrowLeft weight="bold" className="w-4 h-4" aria-hidden="true" />
-                <span>Back to One Space</span>
+                <span>Back to One_Space</span>
               </button>
 
               {legalView === '404' && (
                 <div className="space-y-4">
-                  <p className="font-mono caption-3 text-[#3B82F6]">404</p>
+                  <p className="font-mono caption-3 text-[#5CC4D6]">404</p>
                   <h1 className="heading-2 text-[#FFFFFF]">Page not found</h1>
                   <p className="body-3 text-[#A1A1AA]">
                     The requested workflow route does not exist. Return to the main studio to
@@ -243,7 +243,7 @@ export default function App() {
                 <div className="space-y-4">
                   <h1 className="heading-3 text-[#FFFFFF]">Privacy policy</h1>
                   <p className="body-6 text-[#A1A1AA]">
-                    One Space processes workflow prompts solely to synthesize execution graphs and
+                    One_Space processes workflow prompts solely to synthesize execution graphs and
                     execute user authorized adapters. OAuth 2.1 tokens and API keys stored in the
                     session vault are encrypted with AES 256 GCM and can be revoked immediately at
                     any time.
@@ -266,7 +266,6 @@ export default function App() {
         ) : (
           <main id="main-content" className="flex-1">
             <HeroSection
-              onStartWorkflow={scrollToStudio}
               blueprint={activeBlueprint}
               onSelectBlueprint={handleSelectBlueprint}
               vault={vault}
@@ -278,7 +277,7 @@ export default function App() {
               mode="ocean-to-space"
               kicker="From calm intent to connected depth"
               lines={['One calm surface.', 'Infinite wired execution.']}
-              subcopy="As your prompt moves into orchestration, One Space links specialized models, live databases, and media engines behind a single page."
+              subcopy="As your prompt moves into orchestration, One_Space links specialized models, live databases, and media engines behind a single page."
             />
             <CapabilitiesSection />
             <TaglineRevealSection />
@@ -318,15 +317,15 @@ export default function App() {
       {!cookieDismissed && (
         <aside
           aria-label="Cookie preference"
-          className="fixed bottom-4 right-4 z-30 max-w-sm p-4 rounded-2xl border border-[#272727] bg-[#181818]/95 backdrop-blur-md flex items-center justify-between gap-4"
+          className="fixed bottom-4 right-4 z-30 max-w-sm p-4 rounded-2xl border border-[#146C7E]/50 bg-[#181818]/95 backdrop-blur-md flex items-center justify-between gap-4"
         >
           <p className="caption-5 text-[#A1A1AA]">
-            One Space uses essential session storage only for active workflow state.
+            One_Space uses essential session storage only for active workflow state.
           </p>
           <button
             type="button"
             onClick={() => setCookieDismissed(true)}
-            className="button-xsm px-3 py-1.5 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E4E4E7] shrink-0 cursor-pointer"
+            className="button-xsm px-3 py-1.5 rounded-lg bg-[#5CC4D6] text-[#000000] hover:bg-[#7AD4E4] shrink-0 cursor-pointer"
           >
             Acknowledge
           </button>

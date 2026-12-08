@@ -237,7 +237,7 @@ export function WorkflowStudio({
       <ScrollReveal className="max-w-5xl mx-auto">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div className="max-w-[680px]">
-            <p className="caption-1 text-[#9B9B9B] mb-3">Live interactive studio</p>
+            <p className="caption-1 text-[#E6D5C8] mb-3">Live interactive studio</p>
             <h2 className="heading-3 text-[#FFFFFF]">
               Generate, authorize, and run workflows in one place
             </h2>
@@ -247,7 +247,7 @@ export function WorkflowStudio({
             </p>
           </div>
 
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#181818] border border-[#272727] rounded-xl w-fit">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#181818] border border-[#146C7E]/45 rounded-xl w-fit">
             {PRESET_BLUEPRINTS.map((preset) => {
               const active = blueprint.id === preset.id;
               const shortName =
@@ -261,9 +261,9 @@ export function WorkflowStudio({
                   key={preset.id}
                   type="button"
                   onClick={() => onSelectBlueprint(preset)}
-                  className={`button-xsm px-3 py-1.5 rounded-lg transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer ${
+                  className={`button-xsm px-3 py-1.5 rounded-lg transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer ${
                     active
-                      ? 'bg-[#FFFFFF] text-[#000000]'
+                      ? 'bg-[#5CC4D6] text-[#000000]'
                       : 'text-[#A1A1AA] hover:text-[#FFFFFF]'
                   }`}
                 >
@@ -277,9 +277,9 @@ export function WorkflowStudio({
         {/* Prompt Architect Input */}
         <form
           onSubmit={handleArchitectSubmit}
-          className="mb-8 p-4 rounded-2xl border border-[#272727] bg-[#181818]"
+          className="mb-8 p-4 rounded-2xl border border-[#146C7E]/45 bg-[#181818]"
         >
-          <label htmlFor="architect-prompt" className="block caption-4 text-[#A1A1AA] mb-2">
+          <label htmlFor="architect-prompt" className="block caption-4 text-[#DCEBF2] mb-2">
             Describe your goal across software, outbound sales, or localized media
           </label>
           <div className="flex flex-col sm:flex-row gap-3">
@@ -289,12 +289,12 @@ export function WorkflowStudio({
               value={promptInput}
               onChange={(e) => setPromptInput(e.target.value)}
               placeholder="Build a client onboarding portal on Supabase with Slack alerts..."
-              className="flex-1 px-3 py-2 body-6 bg-[#1F1F1F] border border-[#272727] rounded-lg text-[#FFFFFF] placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+              className="flex-1 px-3 py-2 body-6 bg-[#1F1F1F] border border-[#272727] rounded-lg text-[#FFFFFF] placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#5CC4D6]"
             />
             <button
               type="submit"
               disabled={isArchitecting}
-              className="button-sm inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E4E4E7] disabled:bg-[#272727] disabled:text-[#71717A] active:scale-[0.98] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
+              className="button-sm inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#5CC4D6] text-[#000000] hover:bg-[#7AD4E4] disabled:bg-[#272727] disabled:text-[#71717A] active:scale-[0.98] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer"
             >
               <span>{isArchitecting ? 'Architecting' : 'Generate blueprint'}</span>
               <ArrowRight weight="bold" className="w-4 h-4" aria-hidden="true" />
@@ -347,7 +347,7 @@ export function WorkflowStudio({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="button-xsm inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#272727] text-[#E4E4E7] hover:bg-[#313131] active:scale-[0.98] transition-[transform,background-color] duration-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
+                    className="button-xsm inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#272727] text-[#E4E4E7] hover:bg-[#313131] active:scale-[0.98] transition-[transform,background-color] duration-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer"
                   >
                     <ArrowCounterClockwise weight="bold" className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Reset</span>
@@ -356,7 +356,7 @@ export function WorkflowStudio({
                     type="button"
                     disabled={isRunning}
                     onClick={handleStartPipeline}
-                    className="button-xsm inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E4E4E7] disabled:bg-[#272727] disabled:text-[#71717A] active:scale-[0.98] transition-[transform,background-color] duration-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
+                    className="button-xsm inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#5CC4D6] text-[#000000] hover:bg-[#7AD4E4] disabled:bg-[#272727] disabled:text-[#71717A] active:scale-[0.98] transition-[transform,background-color] duration-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer"
                   >
                     <Play weight="fill" className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{isRunning ? 'Executing' : 'Run pipeline'}</span>
@@ -366,15 +366,15 @@ export function WorkflowStudio({
 
               <div className="space-y-4 max-h-[640px] overflow-y-auto pr-1">
                 <div className="flex justify-end">
-                  <div className="max-w-[90%] p-3 rounded-xl bg-[#272727] body-6 text-[#FFFFFF]">
+                  <div className="max-w-[90%] p-3 rounded-xl bg-[#0E4D5E] border border-[#2E8DA3]/60 body-6 text-[#FFFFFF]">
                     {blueprint.prompt}
                   </div>
                 </div>
 
                 <div className="space-y-3">
                   <div>
-                    <p className="caption-4 text-[#3B82F6] mb-1">
-                      One Space architect · specialized model plan
+                    <p className="caption-4 text-[#5CC4D6] mb-1">
+                      One_Space architect · specialized model plan
                     </p>
                     <p className="body-6 text-[#A1A1AA]">{blueprint.summary}</p>
                   </div>
@@ -421,7 +421,7 @@ export function WorkflowStudio({
                                 </span>
                               )}
                               {status === 'running' && (
-                                <span className="caption-4 text-[#3B82F6]">Executing</span>
+                                <span className="caption-4 text-[#5CC4D6]">Executing</span>
                               )}
                               {status === 'awaiting_hitl' && (
                                 <span className="inline-flex items-center gap-1 caption-4 text-[#F59E0B]">
@@ -484,7 +484,7 @@ export function WorkflowStudio({
                                     onClick={() =>
                                       setOpenAuthPopover(popoverOpen ? null : step.id)
                                     }
-                                    className="button-xsm px-3 py-1.5 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E4E4E7] active:scale-[0.98] transition-[transform,background-color] duration-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
+                                    className="button-xsm px-3 py-1.5 rounded-lg bg-[#5CC4D6] text-[#000000] hover:bg-[#7AD4E4] active:scale-[0.98] transition-[transform,background-color] duration-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer"
                                   >
                                     {popoverOpen ? 'Close' : 'Authorize inline'}
                                   </button>
@@ -498,7 +498,7 @@ export function WorkflowStudio({
                               )}
 
                               {popoverOpen && !authConnected && (
-                                <div className="p-3 rounded bg-[#1F1F1F] border border-[#313131] space-y-2">
+                                <div className="p-3 rounded bg-[#1F1F1F] border border-[#146C7E]/60 space-y-2">
                                   <p className="caption-3 text-[#FFFFFF]">
                                     Inline {step.authType || 'OAuth 2.1'} grant for {step.toolName}
                                   </p>
@@ -515,14 +515,14 @@ export function WorkflowStudio({
                                         }
                                         placeholder="Workspace key or bind demo key"
                                         aria-label={`${step.toolName} API token`}
-                                        className="flex-1 px-3 py-1.5 caption-5 bg-[#181818] border border-[#272727] rounded text-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+                                        className="flex-1 px-3 py-1.5 caption-5 bg-[#181818] border border-[#272727] rounded text-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#5CC4D6]"
                                       />
                                       <button
                                         type="button"
                                         onClick={() =>
                                           handleInlineAuthorize(step.id, step.authProviderId)
                                         }
-                                        className="button-xsm px-3 py-1.5 rounded bg-[#3B82F6] text-[#FFFFFF] hover:bg-[#2563EB] whitespace-nowrap shrink-0 cursor-pointer"
+                                        className="button-xsm px-3 py-1.5 rounded bg-[#5CC4D6] text-[#000000] hover:bg-[#7AD4E4] whitespace-nowrap shrink-0 cursor-pointer"
                                       >
                                         Bind token
                                       </button>
@@ -537,7 +537,7 @@ export function WorkflowStudio({
                                         onClick={() =>
                                           handleInlineAuthorize(step.id, step.authProviderId)
                                         }
-                                        className="button-xsm px-3 py-1.5 rounded bg-[#3B82F6] text-[#FFFFFF] hover:bg-[#2563EB] whitespace-nowrap shrink-0 cursor-pointer"
+                                        className="button-xsm px-3 py-1.5 rounded bg-[#5CC4D6] text-[#000000] hover:bg-[#7AD4E4] whitespace-nowrap shrink-0 cursor-pointer"
                                       >
                                         Grant OAuth access
                                       </button>
@@ -578,9 +578,9 @@ export function WorkflowStudio({
                   <button
                     type="button"
                     onClick={() => setActiveTab('preview')}
-                    className={`button-xsm px-3 py-1.5 rounded-lg transition-colors duration-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer ${
+                    className={`button-xsm px-3 py-1.5 rounded-lg transition-colors duration-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer ${
                       activeTab === 'preview'
-                        ? 'bg-[#FFFFFF] text-[#000000]'
+                        ? 'bg-[#5CC4D6] text-[#000000]'
                         : 'text-[#A1A1AA] hover:text-[#FFFFFF]'
                     }`}
                   >
@@ -589,9 +589,9 @@ export function WorkflowStudio({
                   <button
                     type="button"
                     onClick={() => setActiveTab('dag')}
-                    className={`button-xsm px-3 py-1.5 rounded-lg transition-colors duration-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer ${
+                    className={`button-xsm px-3 py-1.5 rounded-lg transition-colors duration-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer ${
                       activeTab === 'dag'
-                        ? 'bg-[#FFFFFF] text-[#000000]'
+                        ? 'bg-[#5CC4D6] text-[#000000]'
                         : 'text-[#A1A1AA] hover:text-[#FFFFFF]'
                     }`}
                   >
@@ -600,9 +600,9 @@ export function WorkflowStudio({
                   <button
                     type="button"
                     onClick={() => setActiveTab('logs')}
-                    className={`button-xsm px-3 py-1.5 rounded-lg transition-colors duration-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer ${
+                    className={`button-xsm px-3 py-1.5 rounded-lg transition-colors duration-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer ${
                       activeTab === 'logs'
-                        ? 'bg-[#FFFFFF] text-[#000000]'
+                        ? 'bg-[#5CC4D6] text-[#000000]'
                         : 'text-[#A1A1AA] hover:text-[#FFFFFF]'
                     }`}
                   >
@@ -610,7 +610,7 @@ export function WorkflowStudio({
                   </button>
                 </div>
 
-                <span className="font-mono caption-4 text-[#A1A1AA] tabular-nums">
+                <span className="font-mono caption-4 text-[#E6D5C8] tabular-nums">
                   {completedCount}/{blueprint.steps.length} piped
                 </span>
               </div>
@@ -657,7 +657,7 @@ export function WorkflowStudio({
                             key={step.id}
                             className={`p-3 rounded-lg border ${
                               selectedStepId === step.id
-                                ? 'border-[#FFFFFF] bg-[#181818]'
+                                ? 'border-[#5CC4D6] bg-[#181818]'
                                 : 'border-[#272727] bg-[#181818]'
                             }`}
                           >

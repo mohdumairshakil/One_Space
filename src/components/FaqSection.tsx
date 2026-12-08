@@ -4,8 +4,8 @@ import { ScrollReveal } from './MotionPrimitives';
 
 const FAQ_ITEMS = [
   {
-    q: 'How is One Space different from a standard AI chat assistant?',
-    a: 'A single chatbot tries to answer every task inside one text window. One Space parses your goal into a typed graph, routes each step to specialized models and external APIs, handles authentication inline, and delivers the working software, sales sequence, or rendered media inside the workspace.',
+    q: 'How is One_Space different from a standard AI chat assistant?',
+    a: 'A single chatbot tries to answer every task inside one text window. One_Space parses your goal into a typed graph, routes each step to specialized models and external APIs, handles authentication inline, and delivers the working software, sales sequence, or rendered media inside the workspace.',
   },
   {
     q: 'Do I have to open new browser tabs or hunt for API keys?',
@@ -21,7 +21,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What domains does the workspace support today?',
-    a: 'One Space ships with working blueprints for software engineering (such as Supabase backed CRMs with Slack webhooks), revenue operations (Apollo lead enrichment and Gmail sequences), and localized creative production (scriptwriting, video rendering, and multilingual dubbing).',
+    a: 'One_Space ships with working blueprints for software engineering (such as Supabase backed CRMs with Slack webhooks), revenue operations (Apollo lead enrichment and Gmail sequences), and localized creative production (scriptwriting, video rendering, and multilingual dubbing).',
   },
   {
     q: 'Can we clone and rerun successful workflows with new inputs?',
@@ -36,7 +36,7 @@ export function FaqSection() {
     <section id="faq" className="bg-[#181818]/80 py-20 px-4 sm:px-6">
       <ScrollReveal className="max-w-5xl mx-auto">
         <div className="max-w-[680px] mb-12">
-          <p className="caption-1 text-[#9B9B9B] mb-3">Frequently asked questions</p>
+          <p className="caption-1 text-[#E6D5C8] mb-3">Frequently asked questions</p>
           <h2 className="heading-3 text-[#FFFFFF]">
             Questions on inline auth, data piping, and security
           </h2>
@@ -48,18 +48,20 @@ export function FaqSection() {
             return (
               <div
                 key={item.q}
-                className="rounded-2xl border border-[#272727] bg-[#1F1F1F] overflow-hidden"
+                className={`rounded-2xl border bg-[#1F1F1F] overflow-hidden transition-colors duration-300 ${
+                  isOpen ? 'border-[#146C7E]/70' : 'border-[#272727]'
+                }`}
               >
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 hover:bg-[#272727]/50 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
+                  className="w-full p-6 text-left flex items-center justify-between gap-4 hover:bg-[#272727]/50 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer"
                 >
                   <span className="title-3 text-[#FFFFFF]">{item.q}</span>
                   <CaretDown
                     weight="bold"
-                    className={`w-5 h-5 text-[#A1A1AA] shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`w-5 h-5 text-[#5CC4D6] shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isOpen ? 'rotate-180' : 'rotate-0'
                     }`}
                     aria-hidden="true"
@@ -76,7 +78,7 @@ export function FaqSection() {
         </div>
 
         {/* Risk Reversal Block */}
-        <div className="mt-12 p-6 rounded-2xl border border-[#272727] bg-[#1F1F1F] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-12 p-6 rounded-2xl border border-[#146C7E]/50 bg-[#1F1F1F] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="title-3 text-[#FFFFFF]">Start inside the sandbox without risk</p>
             <p className="body-6 text-[#A1A1AA] mt-1">
@@ -84,7 +86,7 @@ export function FaqSection() {
               anytime with one click.
             </p>
           </div>
-          <p className="font-mono caption-4 text-[#22C55E] shrink-0">
+          <p className="font-mono caption-4 text-[#5CC4D6] shrink-0">
             Zero credit card required
           </p>
         </div>

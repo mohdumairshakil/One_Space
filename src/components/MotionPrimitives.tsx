@@ -114,28 +114,36 @@ export function TaglineRevealSection() {
     >
       <div className="max-w-5xl mx-auto">
         <div className="max-w-[680px]">
-          <p className="caption-1 text-[#9B9B9B] mb-6">
+          <p className="caption-1 text-[#E6D5C8] mb-6">
             One workspace from prompt to production
           </p>
           <h2 className="heading-2 leading-[1.15]">
-            {TAGLINE_LINES.map((line, lineIdx) => (
-              <span key={lineIdx} className="block mb-2 last:mb-0">
-                {line.map((word, wordIdx) => {
-                  const idx = runningIndex++;
-                  const isActive = idx < activeWordCount;
-                  return (
-                    <span
-                      key={`${lineIdx}-${wordIdx}`}
-                      className={`inline-block mr-3 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        isActive ? 'opacity-100 text-[#FFFFFF]' : 'opacity-25 text-[#FFFFFF]'
-                      }`}
-                    >
-                      {word}
-                    </span>
-                  );
-                })}
-              </span>
-            ))}
+            {TAGLINE_LINES.map((line, lineIdx) => {
+              const activeTone =
+                lineIdx === 1
+                  ? 'text-[#5CC4D6]'
+                  : lineIdx === 2
+                    ? 'text-[#E6D5C8]'
+                    : 'text-[#FFFFFF]';
+              return (
+                <span key={lineIdx} className="block mb-2 last:mb-0">
+                  {line.map((word, wordIdx) => {
+                    const idx = runningIndex++;
+                    const isActive = idx < activeWordCount;
+                    return (
+                      <span
+                        key={`${lineIdx}-${wordIdx}`}
+                        className={`inline-block mr-3 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isActive ? `opacity-100 ${activeTone}` : 'opacity-25 text-[#DCEBF2]'
+                        }`}
+                      >
+                        {word}
+                      </span>
+                    );
+                  })}
+                </span>
+              );
+            })}
           </h2>
         </div>
       </div>

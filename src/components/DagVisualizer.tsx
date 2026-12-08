@@ -42,10 +42,10 @@ export function DagVisualizer({
               <button
                 type="button"
                 onClick={() => onSelectStep(step.id)}
-                className={`text-left p-4 rounded-xl border transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer ${
+                className={`text-left p-4 rounded-xl border transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer ${
                   isSelected
-                    ? 'border-[#FFFFFF] bg-[#272727]'
-                    : 'border-[#272727] bg-[#1F1F1F] hover:border-[#313131]'
+                    ? 'border-[#5CC4D6] bg-[#272727]'
+                    : 'border-[#272727] bg-[#1F1F1F] hover:border-[#146C7E]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-4">
@@ -96,7 +96,7 @@ export function DagVisualizer({
               {index < steps.length - 1 && (
                 <div className="flex items-center justify-center py-2 text-[#A1A1AA]">
                   <div className="flex items-center gap-2 font-mono caption-5">
-                    <ArrowDown weight="bold" className="w-3.5 h-3.5 text-[#3B82F6]" aria-hidden="true" />
+                    <ArrowDown weight="bold" className="w-3.5 h-3.5 text-[#5CC4D6]" aria-hidden="true" />
                     <span>Pipes {step.outputFormat}</span>
                   </div>
                 </div>

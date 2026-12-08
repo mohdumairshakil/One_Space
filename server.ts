@@ -40,7 +40,7 @@ app.post('/api/architect', async (req, res) => {
 
     const response = await ai.models.generateContent({
       model: 'gemini-4-hydrogen',
-      contents: `You are One Space, a Domain-Agnostic Conversational AI Workflow Architect.
+      contents: `You are One_Space, a Domain-Agnostic Conversational AI Workflow Architect.
 Given the user's plain-English goal below, map out an optimal multi-tool Directed Acyclic Graph (DAG) workflow blueprint with 3 to 4 concrete execution steps.
 
 User Goal: "${prompt.trim()}"
@@ -199,12 +199,12 @@ app.post('/api/chat-agent', async (req, res) => {
 
     const conversationContext = (history ?? [])
       .slice(-6)
-      .map((m) => `${m.role === 'user' ? 'User' : 'One Space'}: ${m.text}`)
+      .map((m) => `${m.role === 'user' ? 'User' : 'One_Space'}: ${m.text}`)
       .join('\n');
 
     const response = await ai.models.generateContent({
       model: 'gemini-4-hydrogen',
-      contents: `You are One Space, a conversational AI workflow architect like Claude or ChatGPT with a live realtime preview canvas.
+      contents: `You are One_Space, a conversational AI workflow architect like Claude or ChatGPT with a live realtime preview canvas.
 The user wants to either create a new multi tool workflow OR modify the current workflow shown in their realtime preview.
 
 Recent conversation:
@@ -436,7 +436,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`One Space server listening on http://localhost:${PORT}`);
+    console.log(`One_Space server listening on http://localhost:${PORT}`);
   });
 }
 

@@ -275,7 +275,7 @@ export const PRESET_BLUEPRINTS: WorkflowBlueprint[] = [
           email: 'hannah@tracegrid.io',
           hook: 'Hiring 2 Senior Rust Telemetry Engineers',
           subject: 'Cutting ingestion glue code for TraceGrid',
-          body: 'Hi Hannah, noticed TraceGrid is scaling your Rust telemetry ingestion team after the Series A. Teams running similar pipelines use One Space to replace brittle webhook glue with a single typed graph. Worth a 12 minute walkthrough Thursday?',
+          body: 'Hi Hannah, noticed TraceGrid is scaling your Rust telemetry ingestion team after the Series A. Teams running similar pipelines use One_Space to replace brittle webhook glue with a single typed graph. Worth a 12 minute walkthrough Thursday?',
           status: 'Approved',
         },
         {
@@ -297,7 +297,7 @@ export const PRESET_BLUEPRINTS: WorkflowBlueprint[] = [
           email: 'claire@kestrelci.dev',
           hook: 'Migrating build runners to bare metal ARM',
           subject: 'Kestrel CI build alerts inside customer Slack channels',
-          body: 'Hi Claire, saw the move to bare metal ARM runners at Kestrel CI. One Space lets your users connect Slack and GitHub inline without hunting for webhook URLs. Happy to send over a live sandbox link if helpful.',
+          body: 'Hi Claire, saw the move to bare metal ARM runners at Kestrel CI. One_Space lets your users connect Slack and GitHub inline without hunting for webhook URLs. Happy to send over a live sandbox link if helpful.',
           status: 'Queued',
         },
       ],

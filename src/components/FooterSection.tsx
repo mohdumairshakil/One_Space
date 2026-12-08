@@ -52,7 +52,7 @@ export function FooterSection({ onLaunchStudio, onNavigateLegal }: FooterSection
     <footer className="bg-[#000000]/80 py-20 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto space-y-16">
         {/* Final CTA Identical to Top CTA */}
-        <div className="p-8 rounded-2xl border border-[#272727] bg-[#181818] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="p-8 rounded-2xl border border-[#146C7E]/50 bg-[#181818] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-[680px]">
             <h2 className="heading-3 text-[#FFFFFF]">
               Ready to run your next workflow without leaving the page?
@@ -65,7 +65,7 @@ export function FooterSection({ onLaunchStudio, onNavigateLegal }: FooterSection
           <button
             type="button"
             onClick={onLaunchStudio}
-            className="button-md inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E4E4E7] active:scale-[0.98] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer w-fit"
+            className="button-md inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#5CC4D6] text-[#000000] hover:bg-[#7AD4E4] active:scale-[0.98] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer w-fit"
           >
             <span>Open live studio</span>
             <ArrowRight weight="bold" className="w-4 h-4" aria-hidden="true" />
@@ -75,7 +75,7 @@ export function FooterSection({ onLaunchStudio, onNavigateLegal }: FooterSection
         {/* Dedicated Workspace Request Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5">
-            <p className="caption-1 text-[#9B9B9B] mb-2">Team deployment</p>
+            <p className="caption-1 text-[#E6D5C8] mb-2">Team deployment</p>
             <h3 className="heading-4 text-[#FFFFFF]">Request a dedicated tenant</h3>
             <p className="body-6 text-[#A1A1AA] mt-3">
               Connect custom Model Context Protocol adapters, private PostgreSQL clusters, and
@@ -100,7 +100,7 @@ export function FooterSection({ onLaunchStudio, onNavigateLegal }: FooterSection
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Alex Rivera"
-                  className="w-full px-3 py-2 body-6 bg-[#1F1F1F] border border-[#272727] rounded-lg text-[#FFFFFF] placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+                  className="w-full px-3 py-2 body-6 bg-[#1F1F1F] border border-[#272727] rounded-lg text-[#FFFFFF] placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#5CC4D6]"
                 />
               </div>
               <div>
@@ -114,7 +114,7 @@ export function FooterSection({ onLaunchStudio, onNavigateLegal }: FooterSection
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="alex@company.com"
-                  className="w-full px-3 py-2 body-6 bg-[#1F1F1F] border border-[#272727] rounded-lg text-[#FFFFFF] placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+                  className="w-full px-3 py-2 body-6 bg-[#1F1F1F] border border-[#272727] rounded-lg text-[#FFFFFF] placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#5CC4D6]"
                 />
               </div>
             </div>
@@ -127,7 +127,7 @@ export function FooterSection({ onLaunchStudio, onNavigateLegal }: FooterSection
                 id="lead-focus"
                 value={teamFocus}
                 onChange={(e) => setTeamFocus(e.target.value)}
-                className="w-full px-3 py-2 body-6 bg-[#1F1F1F] border border-[#272727] rounded-lg text-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+                className="w-full px-3 py-2 body-6 bg-[#1F1F1F] border border-[#272727] rounded-lg text-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#5CC4D6]"
               >
                 <option>Engineering and Internal Apps</option>
                 <option>Sales Outreach and Lead Pipelines</option>
@@ -140,7 +140,7 @@ export function FooterSection({ onLaunchStudio, onNavigateLegal }: FooterSection
               <button
                 type="submit"
                 disabled={submitting}
-                className="button-sm px-3 py-2 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E4E4E7] disabled:bg-[#272727] disabled:text-[#71717A] active:scale-[0.98] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
+                className="button-sm px-3 py-2 rounded-lg bg-[#5CC4D6] text-[#000000] hover:bg-[#7AD4E4] disabled:bg-[#272727] disabled:text-[#71717A] active:scale-[0.98] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer"
               >
                 {submitting ? 'Submitting' : 'Request team workspace'}
               </button>
@@ -166,7 +166,7 @@ export function FooterSection({ onLaunchStudio, onNavigateLegal }: FooterSection
 
         {/* Quiet Legal Footer */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 caption-5 text-[#9B9B9B]">
-          <p className="title-4 text-[#FFFFFF]">One Space</p>
+          <p className="title-4 text-[#5CC4D6]">One_Space</p>
           <div className="flex flex-wrap items-center gap-6">
             <a href="#studio" className="hover:text-[#FFFFFF] transition-colors duration-300">
               Studio
@@ -196,7 +196,7 @@ export function FooterSection({ onLaunchStudio, onNavigateLegal }: FooterSection
               Status 404 preview
             </button>
           </div>
-          <p>One Space Orchestration Platform 2026</p>
+          <p>One_Space Orchestration Platform 2026</p>
         </div>
       </div>
     </footer>

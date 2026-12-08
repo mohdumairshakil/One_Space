@@ -42,14 +42,14 @@ export function Header({
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-[#FFFFFF] focus:text-[#000000] button-sm"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-[#5CC4D6] focus:text-[#000000] button-sm"
       >
         Skip to content
       </a>
 
       {/* Floating translucent centered navigation bar */}
       <div className="fixed top-4 left-0 right-0 z-40 flex justify-center px-4 pointer-events-none">
-        <header className="pointer-events-auto w-full sm:w-fit max-w-4xl flex items-center justify-between gap-6 p-2 rounded-2xl bg-[#181818]/85 backdrop-blur-md border border-[#272727]">
+        <header className="pointer-events-auto w-full sm:w-fit max-w-4xl flex items-center justify-between gap-6 p-2 rounded-2xl bg-[#181818]/85 backdrop-blur-md border border-[#146C7E]/45">
           <a
             href="#top"
             onClick={(e) => {
@@ -57,9 +57,10 @@ export function Header({
               onNavigateLegal('home');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="title-3 text-[#FFFFFF] px-2 py-1 rounded-lg whitespace-nowrap shrink-0 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+            className="title-3 text-[#FFFFFF] inline-flex items-center gap-2 px-2 py-1 rounded-lg whitespace-nowrap shrink-0 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6]"
           >
-            One Space
+            <span className="w-2 h-2 rounded-full bg-[#5CC4D6]" aria-hidden="true" />
+            <span>One_Space</span>
           </a>
 
           <nav
@@ -77,9 +78,9 @@ export function Header({
                     e.preventDefault();
                     handleLinkClick(item.id);
                   }}
-                  className={`title-4 px-3 py-2 rounded-lg whitespace-nowrap shrink-0 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${
+                  className={`title-4 px-3 py-2 rounded-lg whitespace-nowrap shrink-0 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] ${
                     isCurrent
-                      ? 'bg-[#272727] text-[#FFFFFF]'
+                      ? 'bg-[#0E4D5E]/60 text-[#DCEBF2]'
                       : 'text-[#A1A1AA] hover:text-[#FFFFFF] hover:bg-[#1F1F1F]'
                   }`}
                 >
@@ -96,7 +97,7 @@ export function Header({
                 onNavigateLegal('home');
                 onLaunchStudio();
               }}
-              className="button-sm inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E4E4E7] active:scale-[0.98] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
+              className="button-sm inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#5CC4D6] text-[#000000] hover:bg-[#7AD4E4] active:scale-[0.98] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer"
             >
               <span>Open studio</span>
               <ArrowRight weight="bold" className="w-4 h-4" aria-hidden="true" />
@@ -108,15 +109,15 @@ export function Header({
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="md:hidden w-10 h-10 rounded-lg bg-[#1F1F1F] border border-[#272727] flex flex-col items-center justify-center gap-1.5 text-[#FFFFFF] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
+              className="md:hidden w-10 h-10 rounded-lg bg-[#1F1F1F] border border-[#146C7E]/50 flex flex-col items-center justify-center gap-1.5 text-[#FFFFFF] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] cursor-pointer"
             >
               <span
-                className={`block w-4 h-0.5 bg-[#FFFFFF] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`block w-4 h-0.5 bg-[#5CC4D6] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   mobileOpen ? 'translate-y-1 rotate-45' : ''
                 }`}
               />
               <span
-                className={`block w-4 h-0.5 bg-[#FFFFFF] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`block w-4 h-0.5 bg-[#5CC4D6] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   mobileOpen ? '-translate-y-1 -rotate-45' : ''
                 }`}
               />
@@ -147,7 +148,7 @@ export function Header({
               style={{
                 transitionDelay: mobileOpen ? `${Math.min(idx * 60, 360)}ms` : '0ms',
               }}
-              className={`heading-4 text-[#FFFFFF] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-lg px-2 py-1 ${
+              className={`heading-4 text-[#FFFFFF] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC4D6] rounded-lg px-2 py-1 ${
                 mobileOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
               }`}
             >

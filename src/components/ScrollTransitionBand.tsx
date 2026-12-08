@@ -96,7 +96,7 @@ export function ScrollTransitionBand({
         {!prefersReduced && (
           <motion.div
             style={{ rotate: orbitRotate }}
-            className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-40"
+            className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-45"
           >
             <svg viewBox="0 0 900 500" fill="none" className="w-full max-w-5xl">
               <ellipse
@@ -104,13 +104,13 @@ export function ScrollTransitionBand({
                 cy="250"
                 rx="380"
                 ry="120"
-                stroke="#FFFFFF"
-                strokeOpacity="0.18"
+                stroke="#5CC4D6"
+                strokeOpacity="0.28"
                 strokeWidth="1"
                 strokeDasharray="4 8"
               />
-              <circle cx="115" cy="210" r="3" fill="#3B82F6" fillOpacity="0.85" />
-              <circle cx="785" cy="290" r="3" fill="#FFFFFF" fillOpacity="0.7" />
+              <circle cx="115" cy="210" r="3.5" fill="#5CC4D6" fillOpacity="0.9" />
+              <circle cx="785" cy="290" r="3" fill="#E6D5C8" fillOpacity="0.8" />
             </svg>
           </motion.div>
         )}
@@ -120,8 +120,8 @@ export function ScrollTransitionBand({
           style={prefersReduced ? undefined : { y: textY, opacity: textOpacity }}
           className="relative z-10 max-w-4xl w-full"
         >
-          <div className="max-w-[680px] p-8 rounded-2xl bg-[#181818]/75 backdrop-blur-md border border-[#272727] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5">
-            <p className="caption-1 text-[#A1A1AA] mb-4">{kicker}</p>
+          <div className="max-w-[680px] p-8 rounded-2xl bg-[#181818]/78 backdrop-blur-md border border-[#146C7E]/50 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5">
+            <p className="caption-1 text-[#E6D5C8] mb-4">{kicker}</p>
             <h2 className="heading-2 text-[#FFFFFF] leading-[1.14] space-y-1">
               {lines.map((line) => (
                 <span key={line} className="block">
@@ -129,7 +129,7 @@ export function ScrollTransitionBand({
                 </span>
               ))}
             </h2>
-            <p className="body-3 text-[#E4E4E7] mt-6 max-w-[680px]">{subcopy}</p>
+            <p className="body-3 text-[#DCEBF2] mt-6 max-w-[680px]">{subcopy}</p>
           </div>
         </motion.div>
       </div>

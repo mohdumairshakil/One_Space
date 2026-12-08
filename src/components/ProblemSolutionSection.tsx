@@ -20,7 +20,7 @@ export function ProblemSolutionSection() {
     <section className="bg-[#181818]/80 py-20 px-4 sm:px-6">
       <ScrollReveal className="max-w-5xl mx-auto">
         <div className="max-w-[680px] mb-12">
-          <p className="caption-1 text-[#9B9B9B] mb-3">Why teams leave disconnected tabs behind</p>
+          <p className="caption-1 text-[#E6D5C8] mb-3">Why teams leave disconnected tabs behind</p>
           <h2 className="heading-3 text-[#FFFFFF]">
             Manual copy paste breaks down when real tools must work together
           </h2>
@@ -43,14 +43,14 @@ export function ProblemSolutionSection() {
             </ul>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#1F1F1F] border border-[#313131] space-y-4">
-            <h3 className="title-2 text-[#FFFFFF]">One Space inline orchestration</h3>
+          <div className="p-6 rounded-2xl bg-[#1F1F1F] border border-[#146C7E]/70 space-y-4">
+            <h3 className="title-2 text-[#5CC4D6]">One_Space inline orchestration</h3>
             <ul className="space-y-3">
               {conduitItems.map((text) => (
-                <li key={text} className="flex items-start gap-3 body-6 text-[#E4E4E7]">
+                <li key={text} className="flex items-start gap-3 body-6 text-[#DCEBF2]">
                   <CheckCircle
                     weight="fill"
-                    className="w-5 h-5 text-[#22C55E] shrink-0 mt-0.5"
+                    className="w-5 h-5 text-[#5CC4D6] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <span>{text}</span>

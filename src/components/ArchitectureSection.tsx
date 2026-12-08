@@ -35,7 +35,7 @@ export function ArchitectureSection() {
         {/* Stack Breakdown */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4">
-            <p className="caption-1 text-[#9B9B9B] mb-3">System architecture</p>
+            <p className="caption-1 text-[#E6D5C8] mb-3">System architecture</p>
             <h2 className="heading-3 text-[#FFFFFF]">
               Modular full stack orchestration
             </h2>
@@ -49,11 +49,11 @@ export function ArchitectureSection() {
             {stackLayers.map((item) => (
               <div
                 key={item.layer}
-                className="p-6 rounded-2xl border border-[#272727] bg-[#181818] grid grid-cols-1 sm:grid-cols-12 gap-4 items-start"
+                className="p-6 rounded-2xl border border-[#272727] hover:border-[#146C7E]/65 transition-colors duration-300 bg-[#181818] grid grid-cols-1 sm:grid-cols-12 gap-4 items-start"
               >
                 <div className="sm:col-span-5">
                   <p className="title-3 text-[#FFFFFF]">{item.layer}</p>
-                  <p className="font-mono caption-5 text-[#3B82F6] mt-1">{item.tech}</p>
+                  <p className="font-mono caption-5 text-[#5CC4D6] mt-1">{item.tech}</p>
                 </div>
                 <p className="sm:col-span-7 body-6 text-[#A1A1AA]">{item.role}</p>
               </div>
@@ -64,7 +64,7 @@ export function ArchitectureSection() {
         {/* Social Proof / Case Studies */}
         <div className="space-y-8">
           <div className="max-w-[680px]">
-            <p className="caption-1 text-[#9B9B9B] mb-3">Operator outcomes</p>
+            <p className="caption-1 text-[#E6D5C8] mb-3">Operator outcomes</p>
             <h2 className="heading-4 text-[#FFFFFF]">
               Teams replacing manual glue work across product and revenue
             </h2>
@@ -73,7 +73,7 @@ export function ArchitectureSection() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <article className="p-6 rounded-2xl border border-[#272727] bg-[#181818] flex flex-col justify-between gap-6">
               <p className="body-3 text-[#E4E4E7]">
-                Before One Space, launching a localized campaign meant writing scripts in one tool,
+                Before One_Space, launching a localized campaign meant writing scripts in one tool,
                 uploading prompts to a video studio, downloading MP4 files, and reuploading for
                 Spanish dubbing. Now the pipeline runs from one prompt and pauses cleanly for my
                 review.
@@ -106,7 +106,7 @@ export function ArchitectureSection() {
             <article className="p-6 rounded-2xl border border-[#272727] bg-[#181818] flex flex-col justify-between gap-6">
               <p className="body-3 text-[#E4E4E7]">
                 Our reps stopped exporting Apollo CSV files completely. They describe the target
-                profile, authorize Gmail once inline, approve the personalized batch, and One Space
+                profile, authorize Gmail once inline, approve the personalized batch, and One_Space
                 handles follow up scheduling inside the same workspace.
               </p>
               <div className="flex items-center gap-4">

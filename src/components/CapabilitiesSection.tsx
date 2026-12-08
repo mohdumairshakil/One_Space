@@ -72,7 +72,7 @@ export function CapabilitiesSection() {
         {/* Outcome-driven Benefits */}
         <div>
           <div className="max-w-[680px] mb-12">
-            <p className="caption-1 text-[#9B9B9B] mb-3">Platform benefits</p>
+            <p className="caption-1 text-[#E6D5C8] mb-3">Platform benefits</p>
             <h2 className="heading-3 text-[#FFFFFF]">
               Outcome driven orchestration built for daily execution
             </h2>
@@ -84,9 +84,9 @@ export function CapabilitiesSection() {
               return (
                 <article
                   key={item.title}
-                  className="p-6 rounded-2xl bg-[#1F1F1F] border border-[#272727] flex flex-col justify-between gap-4"
+                  className="p-6 rounded-2xl bg-[#1F1F1F] border border-[#272727] hover:border-[#146C7E]/70 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between gap-4"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-[#272727] flex items-center justify-center text-[#FFFFFF]">
+                  <div className="w-10 h-10 rounded-lg bg-[#0E4D5E]/40 border border-[#146C7E]/50 flex items-center justify-center text-[#5CC4D6]">
                     <Icon weight="regular" className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div className="space-y-2">
@@ -102,7 +102,7 @@ export function CapabilitiesSection() {
         {/* How it works: 3 Steps */}
         <div id="how-it-works">
           <div className="max-w-[680px] mb-10">
-            <p className="caption-1 text-[#9B9B9B] mb-3">How One Space works</p>
+            <p className="caption-1 text-[#E6D5C8] mb-3">How One_Space works</p>
             <h2 className="heading-3 text-[#FFFFFF]">
               Three steps from plain request to working deliverable
             </h2>
@@ -112,9 +112,9 @@ export function CapabilitiesSection() {
             {steps.map((step) => (
               <div
                 key={step.num}
-                className="p-6 rounded-2xl bg-[#1F1F1F] border border-[#272727] space-y-3"
+                className="p-6 rounded-2xl bg-[#1F1F1F] border border-[#146C7E]/45 space-y-3"
               >
-                <p className="font-mono caption-3 text-[#3B82F6] tabular-nums">{step.num}</p>
+                <p className="font-mono caption-3 text-[#5CC4D6] tabular-nums">{step.num}</p>
                 <h3 className="title-2 text-[#FFFFFF]">{step.title}</h3>
                 <p className="body-6 text-[#A1A1AA]">{step.copy}</p>
               </div>
