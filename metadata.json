@@ -1,6 +1,6 @@
 {
   "name": "Conduit — Conversational AI Workflow & Zero-Switch Provisioning",
-  "description": "Describe any software, sales, or media goal in plain English. Conduit routes specialized AI models, authorizes tools inline without switching tabs, pipes data automatically, and delivers finished outputs in one workspace.",
+  "description": "Describe any software, sales, or media goal in plain English. Conduit routes specialized AI models, authorizes tools inline without switching tabs, pipes data automatically, and delivers finished outputs in one workspace. Powered by a local open-source model via Ollama.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }
